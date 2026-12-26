@@ -41,7 +41,7 @@ function open(kind){
  if(q('#who'))q('#who').textContent=user?.email||'';
  d.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>b.dataset.o?open(b.dataset.o):d.close());
  q('form').onsubmit=async e=>{e.preventDefault();const b=q('.dark'),ms=t=>{if(q('#ms'))q('#ms').textContent=t},email=q('#em')?.value.trim(),password=q('#pw')?.value,back=location.origin+location.pathname;b.disabled=true;ms('');
-  const done=()=>{history.replaceState(null,'',location.pathname);location.reload()};
+  const done=()=>{history.replaceState(null,'',location.pathname+location.search);location.reload()};
   try{let r;
    if(kind==='in'){r=await sb.auth.signInWithPassword({email,password});if(!r.error)return done()}
    if(kind==='up'){r=await sb.auth.signUp({email,password,options:{emailRedirectTo:back}});if(!r.error){if(r.data.session)return done();ms('메일을 보냈어요. 메일 안의 링크를 누르면 가입이 끝나요.')}}
@@ -51,6 +51,8 @@ function open(kind){
     if(kind==='del')r=await sb.rpc('delete_my_account');if(!r?.error){await sb.auth.signOut({scope:'local'});ls.del(k+'-cache');ls.del(k+'-pend');return done()}}
    if(r?.error)ms(err(r.error))}catch(x){ms(err(x))}b.disabled=false};
  if(!d.open)d.showModal()}
-if(on){const b=document.createElement('button');b.className='btn';b.id='acct';b.style.cssText='font-size:14px;padding:0 12px;white-space:nowrap';b.textContent='로그인';document.querySelector('header').append(b);ready.then(()=>{b.textContent=user?'계정':'로그인'});b.onclick=()=>open(user?'me':'in')}
+const gift=new URLSearchParams(location.search).get('name')||(()=>{try{return localStorage.getItem('plan27-name')}catch{}})();
+if(on)window.openAccount=()=>open(user?'me':'in');
+if(on){const b=document.createElement('button');b.className='btn';b.id='acct';b.style.cssText='font-size:14px;padding:0 12px;white-space:nowrap';b.textContent='로그인';document.querySelector('header').append(b);ready.then(()=>{b.textContent=user?'계정':'로그인'});b.onclick=window.openAccount;if(gift){b.hidden=true;ready.then(()=>{b.hidden=!user})}}
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }

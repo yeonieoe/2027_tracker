@@ -6,6 +6,8 @@
 <title>2027 취뽀트래커</title>
 <meta name="description" content="하루, 주간, 월간, 연간 계획과 회고, 만다라트, 통계를 한곳에서 쓰는 취업 준비 플래너">
 <link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script>/* 이름이 든 링크는 홈 화면에서도 그 주소로 열리게 해요 */if(new URLSearchParams(location.search).get("name"))document.querySelector("link[rel=manifest]").remove()</script>
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-title" content="2027 취뽀트래커">
 <link rel="icon" href="icons/192.png">
@@ -284,7 +286,7 @@ function draw(up){if(mode==='load')return;dirty=false;const y=scrollY,k=document
  
  $('.brand').textContent=document.title=NAME();{const t=$('meta[name=apple-mobile-web-app-title]');if(t)t.content=NAME()}
  $('#nav').innerHTML=VIEWS.map(([v,l])=>`<a href="#${v}" ${v===view?'aria-current="page"':''}>${ico(v)}${l}</a>`).join('');
- $('#main').innerHTML=(mode==='local'?`<p class="note">지금은 이 기기의 이 브라우저에만 저장돼요. ${window.APP_CONFIG?.url?'로그인하면 다른 기기에서도 이어 쓸 수 있어요.':'오른쪽 위 설정에서 백업할 수 있어요.'}</p>`:'')+U[view]();
+ $('#main').innerHTML=(mode==='local'&&!gift?`<p class="note">지금은 이 기기의 이 브라우저에만 저장돼요. ${window.APP_CONFIG?.url?'로그인하면 다른 기기에서도 이어 쓸 수 있어요.':'오른쪽 위 설정에서 백업할 수 있어요.'}</p>`:'')+U[view]();
  sizeAll();scrollTo(0,up?0:y);if(k)document.querySelector(`[data-k="${CSS.escape(k)}"]`)?.focus({preventScroll:true});
  try{sessionStorage.setItem('plan27v',JSON.stringify([cur,today,zoom]))}catch{}}
 const typing=()=>/TEXTAREA|INPUT/.test(document.activeElement?.tagName||'');
@@ -308,8 +310,8 @@ function colors(){const v=theme()||'#063147';
  dlg.querySelectorAll('[data-h]').forEach(e=>e.onclick=()=>set(e.dataset.h));$('#cc').onchange=e=>set(e.target.value);$('#cl').onclick=()=>dlg.close();if(!dlg.open)dlg.showModal()}
 $('#pal').onclick=()=>{if(mode!=='load')colors()};
 $('#gear').onclick=async()=>{if(mode==='load')return;const L=LAB();
- dlg.innerHTML=`<h2>설정</h2><label for="nm">앱 이름</label><input type="text" id="nm" maxlength="24" data-f="set|name" value="${esc(NAME())}"><label for="ask">하루 체크 문장</label><input type="text" id="ask" data-f="set|ask" value="${esc(ASK())}">${L.map((l,i)=>`<label for="r${i}">연간 계획 ${i+1}번째 칸 이름</label><input type="text" id="r${i}" data-f="set|r${i}" value="${esc(l)}">`).join('')}<h2 style="margin-top:28px">백업</h2><div class="acts"><button class="btn" id="bf" hidden>파일로 저장</button><button class="btn" id="bc">글자로 복사</button></div><label for="bt">백업 불러오기: 복사한 글자를 붙여넣거나 파일 고르기</label><textarea id="bt" rows="2"></textarea><input type="file" id="bi" accept=".json" aria-label="백업 파일" style="margin-top:8px;width:100%"><p id="bm" role="status"></p><div class="acts"><button class="btn" id="bl">불러오기</button><button class="btn dark" id="cl">닫기</button></div>`;dlg.showModal();
- const msg=t=>$('#bm').textContent=t;$('#cl').onclick=()=>dlg.close();
+ dlg.innerHTML=`<h2>설정</h2><label for="nm">앱 이름</label><input type="text" id="nm" maxlength="24" data-f="set|name" value="${esc(NAME())}"><label for="ask">하루 체크 문장</label><input type="text" id="ask" data-f="set|ask" value="${esc(ASK())}">${L.map((l,i)=>`<label for="r${i}">연간 계획 ${i+1}번째 칸 이름</label><input type="text" id="r${i}" data-f="set|r${i}" value="${esc(l)}">`).join('')}${gift&&window.openAccount?'<h2 style="margin-top:28px">여러 기기에서 쓰기</h2><p>지금은 이 기기에만 저장돼요. 가입하면 다른 기기에서도 이어 쓸 수 있어요.</p><button class="btn" id="ga">로그인 또는 가입</button>':''}<h2 style="margin-top:28px">백업</h2><div class="acts"><button class="btn" id="bf" hidden>파일로 저장</button><button class="btn" id="bc">글자로 복사</button></div><label for="bt">백업 불러오기: 복사한 글자를 붙여넣거나 파일 고르기</label><textarea id="bt" rows="2"></textarea><input type="file" id="bi" accept=".json" aria-label="백업 파일" style="margin-top:8px;width:100%"><p id="bm" role="status"></p><div class="acts"><button class="btn" id="bl">불러오기</button><button class="btn dark" id="cl">닫기</button></div>`;dlg.showModal();
+ const msg=t=>$('#bm').textContent=t;$('#cl').onclick=()=>dlg.close();if($('#ga'))$('#ga').onclick=()=>{dlg.close();openAccount()};
  $('#bc').onclick=()=>navigator.clipboard.writeText(JSON.stringify(D)).then(()=>msg('복사했어요. 메모장 같은 곳에 붙여넣어 두세요.'),()=>msg('복사하지 못했어요. 다시 눌러 주세요.'));
  $('#bi').onchange=async e=>{const f=e.target.files[0];if(f)$('#bt').value=await f.text()};
  $('#bl').onclick=()=>{let o;try{o=JSON.parse($('#bt').value)}catch{}if(!isO(o)||!Object.keys(o).every(k=>/^(set|(d|w|m|y|md)_[\d-]+)$/.test(k)&&isO(o[k]))){msg('이 플래너의 백업이 아닌 것 같아요.');return}for(const k in o)put(k,o[k]);msg('불러왔어요. 같은 칸은 백업 내용으로 바뀌었어요.')};
