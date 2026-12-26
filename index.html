@@ -19,7 +19,7 @@
 :root{color-scheme:light;--c:#0071e3;--on:#fff;--tint:#ebf4fe;--ac:#0071e3;--num:#0071e3;--ink:#1d1d1f;--mid:#5c5c61;--soft:#6e6e73;--line:#dedee3}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
-h1{font-size:clamp(32px,5vw,46px);line-height:1.08;margin:0;font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.12;margin:0;font-weight:800;letter-spacing:-.03em;color:var(--num)}h1 span{color:var(--ink);font-weight:700}
 h2{font-size:20px;line-height:1.35;margin:0 0 12px;font-weight:700;letter-spacing:-.02em}
 .em{font-size:14px;line-height:1.6;color:var(--soft);font-weight:400;margin:14px 2px 0}
 button,input,textarea{font:inherit;color:inherit}
@@ -41,7 +41,7 @@ header{padding-top:max(10px,env(safe-area-inset-top))!important;display:flex;ali
 nav{display:flex;gap:4px;flex:1}
 nav a{padding:0 12px;min-height:44px;display:grid;place-items:center;text-decoration:none;color:var(--soft);font-weight:600;border-radius:22px;white-space:nowrap}
 nav a svg{display:none}
-nav a[aria-current]{color:var(--ink);background:var(--tint)}
+nav a[aria-current]{color:var(--num);background:var(--tint)}
 #st{font-size:13px;color:var(--soft);white-space:nowrap}
 header .btn,#gear,.hb{flex:none}#gear,.hb{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;color:var(--mid)}
 @media(max-width:760px){
@@ -60,7 +60,7 @@ header .btn,#gear,.hb{flex:none}#gear,.hb{width:44px;height:44px;display:grid;pl
 main{max-width:1240px;margin:auto;padding:20px max(16px,3vw) 64px}
 .top{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:24px}
 .top small{display:block;color:var(--soft);font-size:15px;font-weight:600;margin-bottom:4px}
-.mv{display:flex;gap:6px}.mv .btn{padding:0 14px}
+.mv{display:flex;gap:2px}.mv .btn{padding:0 12px;border:0;background:none;color:var(--mid)}.mv .btn:nth-child(2){color:var(--num);padding:0 8px}
 .row{display:grid;grid-template-columns:30px minmax(0,1fr) 32px;align-items:start;background:var(--tint);border-radius:14px;padding:0 0 0 12px;margin-bottom:6px;min-height:44px}
 .row.new{background:none;box-shadow:inset 0 0 0 1px var(--line)}
 .row textarea{padding:10px 4px;line-height:24px}
@@ -82,13 +82,13 @@ section{margin-bottom:32px}
 .strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:24px}
 .strip button{padding:8px 0;border-radius:10px;display:grid;justify-items:center;gap:4px;font-size:14px;color:var(--soft)}
 .strip b{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;color:var(--ink);font-size:16px}
-.strip .ok b{background:var(--tint)}.strip [aria-pressed=true] b{background:var(--c);color:var(--on)}
+.strip .ok b{background:var(--tint)}.strip [aria-pressed=true]{color:var(--num);font-weight:600}.strip [aria-pressed=true] b{background:var(--c);color:var(--on)}
 .strip u{width:5px;height:5px;border-radius:50%;background:transparent}.strip .has u{background:#777}
-.big{width:100%;display:flex;align-items:center;gap:14px;text-align:left;border:1.5px solid #cfcfcf;border-radius:22px;padding:18px 20px;font-size:19px;font-weight:700}
-.big i{flex:none;width:32px;height:32px;border:2px solid #666;border-radius:50%;display:grid;place-items:center;background:#fff}
-.big svg{width:20px;fill:none;stroke:var(--ink);stroke-width:3;opacity:0}
-.big[aria-pressed=true]{background:var(--c);color:var(--on);border-color:var(--c)}
-.big[aria-pressed=true] i{border-color:#fff}.big[aria-pressed=true] svg{opacity:1}
+.big{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;text-align:left;border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:14px;min-height:44px;padding:8px 12px;font-size:16px;line-height:24px}
+.big i{width:20px;height:20px;border:1.6px solid #555;border-radius:50%;display:grid;place-items:center;background:#fff}
+.big svg{width:14px;fill:none;stroke:var(--on);stroke-width:2.6;opacity:0}
+.big[aria-pressed=true]{background:var(--tint);box-shadow:none}
+.big[aria-pressed=true] i{background:var(--c);border-color:var(--c)}.big[aria-pressed=true] svg{opacity:1}
 .big:disabled{cursor:default;color:var(--soft)}
 @media(max-width:899px){.day aside{display:none}}
 @media(min-width:900px){.day{grid-template-columns:minmax(0,1fr) 320px;gap:48px}.mon{grid-template-columns:260px minmax(0,1fr);gap:40px}}
@@ -108,13 +108,13 @@ section{margin-bottom:32px}
 .days .now h3 button{background:var(--c);color:var(--on);border-radius:8px;padding:0 8px}.days .now h3 span{color:inherit}
 .days .row{grid-template-columns:24px minmax(0,1fr) 22px;padding-left:6px}.days .row textarea{font-size:14px;line-height:22px;padding:11px 2px}
 @media(max-width:960px){.days{display:block}.days>div{border-bottom:1px solid var(--line);padding:8px 0}.days .row{grid-template-columns:30px minmax(0,1fr) 32px;padding-left:8px}.days .row textarea{font-size:16px}}
-.only{display:flex;gap:10px;align-items:baseline;border-bottom:1.5px solid var(--ink);padding:6px 0;margin-bottom:28px}.only label{font-weight:700;flex:none}
+.only{display:flex;gap:10px;align-items:baseline;border-bottom:1.5px solid var(--c);padding:6px 0;margin-bottom:28px}.only label{color:var(--num);font-weight:700;flex:none}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 .cal span{font-size:14px;color:var(--soft);padding:0 6px 8px;font-weight:600}
 .cal button{border-top:1px solid var(--line);min-height:100px;padding:6px 4px;text-align:left;display:flex;flex-direction:column;gap:3px;justify-content:flex-start}
 .cal button>b{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;font-size:15px}
 .cal .out>b{color:#76767b;font-weight:500}.cal .now>b{background:var(--c);color:var(--on)}
-.cal [aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--ink);border-radius:8px}
+.cal [aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--c);border-radius:8px}
 .cal em{font-style:normal;font-size:13px;line-height:1.35;background:var(--tint);border-radius:5px;padding:3px 6px;width:100%}.cal em.x{color:var(--soft);text-decoration:line-through}
 .cal small{font-size:13px;color:var(--soft);padding-left:6px}
 @media(max-width:760px){.cal span{text-align:center}.cal button{min-height:58px;align-items:center;flex-flow:row wrap;justify-content:center;align-content:flex-start}.cal button>b{flex:0 0 100%;width:auto;max-width:28px;margin:0 8px}.cal em{width:7px;height:7px;padding:0;border-radius:50%;background:var(--ac);font-size:0}.cal em.x{opacity:.35}.cal small{display:none}}
@@ -153,7 +153,7 @@ label.mid{background:#fff!important}label.mid textarea{font-size:26px;font-weigh
 .up{min-height:44px;color:var(--mid);font-weight:600;font-size:15px;margin-bottom:4px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:var(--c);color:var(--on);border-radius:18px;padding:7px 14px;font-weight:600;font-size:15px}
 .days h3 button{width:100%;text-align:left;min-height:44px;border-radius:12px;padding:0 10px;background:#f5f5f7;display:flex;gap:6px;align-items:center}.days h3 em{margin-left:auto;font-style:normal;color:var(--mid)}.days .now h3 em{color:inherit}.days h3{display:block}
-.tb{display:flex;gap:6px;background:#f5f5f7;border-radius:24px;padding:4px;margin-bottom:24px;max-width:460px}.tb button{flex:1;min-height:44px;border-radius:22px;font-weight:600;font-size:15px;color:var(--mid)}.tb [aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 5px #0000001f}
+.tb{display:flex;gap:6px;background:#f5f5f7;border-radius:24px;padding:4px;margin-bottom:24px;max-width:460px}.tb button{flex:1;min-height:44px;border-radius:22px;font-weight:600;font-size:15px;color:var(--mid)}.tb [aria-pressed=true]{background:#fff;color:var(--num);box-shadow:0 1px 5px #0000001f}
 .df{display:block;color:var(--num);font-weight:600}
 .hs button,.hh{width:100%;display:grid;grid-template-columns:minmax(112px,1.1fr) 1fr 1fr;gap:12px;align-items:center;text-align:left;min-height:48px;font-size:14px;padding:0}.hs .hh{min-height:28px;color:var(--soft);font-size:13px}.hs{display:grid;gap:4px}.hs b{font-size:15px;white-space:nowrap}.hs button>span{display:grid;grid-template-columns:minmax(0,1fr) 40px;align-items:center;gap:8px;font-weight:700;color:var(--num);text-align:right}.hs s{height:10px;border-radius:5px;background:#ececf0;overflow:hidden}.hs s i{display:block;height:100%;border-radius:5px;background:var(--ac)}.hs [aria-pressed=true] b{color:var(--num);font-weight:800}
 .mh{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:420px;text-align:center;font-size:14px}.mh span{color:var(--mid)}.mh i{font-style:normal;background:#f5f5f7;border-radius:9px;padding:7px 0}.mh i.y{background:var(--c);color:var(--on);font-weight:700}
@@ -161,6 +161,8 @@ label.mid{background:#fff!important}label.mid textarea{font-size:26px;font-weigh
 .logs article{border-top:1px solid var(--line);padding:14px 0}.logs button{font-weight:700;min-height:36px}.logs p{margin:4px 0;white-space:pre-wrap}.logs p b{color:var(--mid);font-weight:600;margin-right:6px}
 .find{border:0!important;background:#f5f5f7!important;border-radius:10px!important;padding:10px 14px!important;margin-bottom:8px}
 dialog{border:0;border-radius:16px;padding:22px;width:min(440px,calc(100vw - 32px));color:var(--ink);background:#fff;box-shadow:0 12px 60px #0004}
+body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset-top);background:#fff;z-index:4}
+@media(display-mode:standalone) and (max-width:760px){header{padding-top:calc(env(safe-area-inset-top) + 26px)!important}}
 dialog::backdrop{background:#0006}dialog h2{font-size:22px}dialog label{display:block;font-weight:600;font-size:15px;margin:12px 0 4px}
 dialog input,dialog textarea{width:100%;border:1px solid #999!important;border-radius:10px!important;padding:10px 12px!important;min-height:44px}
 .pk{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:8px 0}.pk button{aspect-ratio:1;max-height:44px;border-radius:50%;justify-self:center;width:100%;max-width:44px;border:1px solid #0002}.pk [aria-pressed=true]{outline:3px solid #1d1d1f;outline-offset:2px}
@@ -287,7 +289,7 @@ const weekBars=s=>bars(WD.map((w,i)=>{const d=add(mon(s),i);return[w,todoStat(d,
 const side=()=>{const a=monthStat(today.slice(0,7)),b=todoStat(mon(today),7);return`<section class="kp"><div><b>${streak()}일</b><span>연속으로 잘 보낸 날</span></div></section><section>${ring(a,'이번 달 하루 체크',`${a[1]}일 중 ${a[0]}일`,mi(today))}</section><section>${ring(b,'이번 주 할 일',`${b[1]}개 중 ${b[0]}개 완료`,mi(today))}</section><section><h2>요일별 할 일 완료율 (%)</h2>${weekBars(today)}</section>`};
 // 화면
 const U={
-today(){const s=cur,id=dk(s),m0=mon(s);return top(s.slice(0,4)+'년',`${mi(s)+1}월 ${+s.slice(8)}일 ${WD[wd(s)]}요일`,'일')+
+today(){const s=cur,id=dk(s),m0=mon(s);return top(s.slice(0,4)+'년',`${mi(s)+1}월 ${+s.slice(8)}일 <span>${WD[wd(s)]}요일</span>`,'일')+
  `<div class="split day"><div><button class="up" data-a="vw" data-n="week">← 이번 주 전체 보기</button><div class="strip">${WD.map((w,i)=>{const d=add(m0,i);return`<button data-a="go" data-d="${d}" data-k="s${d}" aria-pressed="${d===s}" aria-label="${md(d)}${good(d)?', 체크함':''}" class="${good(d)?'ok ':''}${items(dk(d),'todos').length?'has':''}">${w}<b>${+d.slice(8)}</b><u></u></button>`}).join('')}</div>
  <section><button class="big" data-a="ok" data-d="${s}" data-k="ok" aria-pressed="${good(s)}" ${s>today?'disabled':''}><i>${TICK}</i>${esc(ASK())}</button></section>
  <section><h2>할 일</h2>${list(id,'todos','할 일 적기')}</section>
@@ -308,7 +310,7 @@ year(){const y=Y(),id='y_'+y,L=LAB(),big=[0,1,2,3,5,6,7,8].map(b=>[b,V('md_'+y,'
  <section>${box(id,'pledge','올해의 다짐','다짐 적기')}</section>
  <section><h2>12개월 계획</h2><p class="hint">분야 이름은 한 번 적으면 열두 달에 같이 들어가요</p><div class="yr">${COL.map((_,m)=>{const k='m_'+y+'-'+pad(m+1);return`<div><h3><button data-a="mon" data-d="${y}-${pad(m+1)}-01">${m+1}월</button></h3>${L.map((l,r)=>`<input type="text" class="lb" maxlength="20" data-f="set|r${r}" aria-label="${m+1}월 분야 ${r+1} 이름" placeholder="분야 적기" value="${esc(l)}">${list(k,'road'+r,'계획 적기')}`).join('')}</div>`}).join('')}</div></section>`+nx('vw','월간 계획 세우기','mo')},
 mandal(){const y=Y(),id='md_'+y,cell=(b,i)=>{const th=i===4||b===4,k=b===4?(i===4?'mid':'t'+i):i===4?'t'+b:'c'+b+'_'+i;return`<label class="${k==='mid'?'mid':th?'th':''}" style="${skin(zcol(b===4?i:b))}"><textarea rows="1" data-f="${id}|${k}" aria-label="${th?'큰 목표':'실천할 것'}" placeholder="${k==='mid'?y:th?'목표':'+'}">${esc(V(id,k))}</textarea></label>`},N=[0,1,2,3,4,5,6,7,8];
- const h=top('','만다라트',''),go2=nx('vw','연간 목표 세우기','y');
+ const h=top('','<span>만다라트</span>',''),go2=nx('vw','연간 목표 세우기','y');
  if(innerWidth>=900)return h+`<div class="md">${N.map(b=>`<div>${N.map(i=>cell(b,i)).join('')}</div>`).join('')}</div>`+go2;
  if(zoom>=0)return h+`<section><button class="btn" data-a="zoom" data-n="-1">← 전체 보기</button></section><div class="zoom">${N.map(i=>cell(zoom,i)).join('')}</div>`;
  return h+`<p class="note">큰 목표를 누르면 실천할 것 8개가 열려요</p><div class="zoom">${N.map(b=>b===4?`<strong>${esc(V(id,'mid')||y)}</strong>`:`<button data-a="zoom" data-n="${b}" style="${skin(zcol(b))}">${esc(V(id,'t'+b)||'목표 적기')}</button>`).join('')}</div>`+go2},
