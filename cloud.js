@@ -36,10 +36,10 @@ window.claude={use:async n=>{await ready;
  return null}};
 // 계정 창
 const d=document.createElement('dialog');document.body.append(d);const q=s=>d.querySelector(s);
-const err=e=>({invalid_credentials:'이메일이나 비밀번호가 맞지 않아요.',email_not_confirmed:'메일함에서 확인 링크를 먼저 눌러 주세요.',weak_password:'비밀번호를 8자 이상으로 더 어렵게 정해 주세요.',user_already_exists:'이미 가입한 이메일이에요. 로그인해 주세요.',over_email_send_rate_limit:'메일을 너무 자주 보냈어요. 잠시 뒤에 다시 해 주세요.'}[e?.code]||'잠시 문제가 생겼어요. 인터넷 연결을 확인하고 다시 해 주세요.');
+const err=e=>({invalid_credentials:'이메일이나 비밀번호가 맞지 않아요',email_not_confirmed:'메일함에서 확인 링크를 먼저 눌러 주세요',weak_password:'비밀번호를 8자 이상으로 더 어렵게 정해 주세요',user_already_exists:'이미 가입한 이메일이에요\n로그인해 주세요',over_email_send_rate_limit:'메일을 너무 자주 보냈어요\n잠시 뒤에 다시 해 주세요'}[e?.code]||'잠시 문제가 생겼어요\n인터넷 연결을 확인하고 다시 해 주세요');
 function open(kind){
  const pw=(l,a)=>`<label for="pw">${l}</label><input type="password" id="pw" minlength="8" autocomplete="${a}" required>`,em='<label for="em">이메일</label><input type="email" id="em" autocomplete="email" required>';
- const F={in:['로그인',em+pw('비밀번호','current-password'),'로그인'],up:['회원가입',em+pw('비밀번호 (8자 이상)','new-password')+'<p><a href="privacy.html" target="_blank">개인정보 처리방침</a>을 확인했고 동의해요.</p>','동의하고 가입하기'],re:['비밀번호 찾기',em,'재설정 메일 받기'],new:['새 비밀번호',pw('새 비밀번호 (8자 이상)','new-password'),'바꾸기'],me:['내 계정','<p id="who"></p>','로그아웃'],del:['계정을 삭제할까요?','<p>계정과 모든 계획, 회고, 일기가 지워지고 되돌릴 수 없어요. 필요하면 설정에서 먼저 백업해 주세요.</p>','영구 삭제하기']}[kind];
+ const F={in:['로그인',em+pw('비밀번호','current-password'),'로그인'],up:['회원가입',em+pw('비밀번호 (8자 이상)','new-password')+'<p><a href="privacy.html" target="_blank">개인정보 처리방침</a>을 확인했고 동의해요</p>','동의하고 가입하기'],re:['비밀번호 찾기',em,'재설정 메일 받기'],new:['새 비밀번호',pw('새 비밀번호 (8자 이상)','new-password'),'바꾸기'],me:['내 계정','<p id="who"></p>','로그아웃'],del:['계정을 삭제할까요?','<p>계정과 모든 계획, 회고, 일기가 지워지고 되돌릴 수 없어요\n필요하면 설정에서 먼저 백업해 주세요</p>','영구 삭제하기']}[kind];
  const L={in:[['up','회원가입'],['re','비밀번호 찾기']],up:[['in','이미 계정이 있어요']],re:[['in','로그인으로']],me:[['del','계정 삭제']],new:[],del:[['me','취소']]}[kind];
  d.innerHTML=`<form><h2>${F[0]}</h2>${F[1]}<p id="ms" role="status"></p><div class="acts"><button class="btn dark">${F[2]}</button>${L.map(([k,l])=>`<button type="button" class="btn" data-o="${k}">${l}</button>`).join('')}<button type="button" class="btn" data-o="">닫기</button></div></form>`;
  if(q('#who'))q('#who').textContent=user?.email||'';
@@ -48,10 +48,10 @@ function open(kind){
   const done=()=>{history.replaceState(null,'',location.pathname);location.reload()};
   try{let r;
    if(kind==='in'){r=await sb.auth.signInWithPassword({email,password});if(!r.error)return done()}
-   if(kind==='up'){r=await sb.auth.signUp({email,password,options:{emailRedirectTo:back}});if(!r.error){if(r.data.session)return done();ms('메일을 보냈어요. 메일 안의 링크를 누르면 가입이 끝나요.')}}
-   if(kind==='re'){r=await sb.auth.resetPasswordForEmail(email,{redirectTo:back});if(!r.error)ms('메일을 보냈어요. 링크를 누르고 새 비밀번호를 정해 주세요.')}
+   if(kind==='up'){r=await sb.auth.signUp({email,password,options:{emailRedirectTo:back}});if(!r.error){if(r.data.session)return done();ms('메일을 보냈어요\n메일 안의 링크를 누르면 가입이 끝나요')}}
+   if(kind==='re'){r=await sb.auth.resetPasswordForEmail(email,{redirectTo:back});if(!r.error)ms('메일을 보냈어요\n링크를 누르고 새 비밀번호를 정해 주세요')}
    if(kind==='new'){r=await sb.auth.updateUser({password});if(!r.error)return done()}
-   if(kind==='me'||kind==='del'){const id=user.id,k='plan27-'+id;if(kind==='me'&&Object.keys(ls.get(k+'-pend')||{}).length){ms('아직 저장 중인 기록이 있어요. 인터넷에 연결하고 잠시 뒤에 다시 눌러 주세요.');b.disabled=false;return}
+   if(kind==='me'||kind==='del'){const id=user.id,k='plan27-'+id;if(kind==='me'&&Object.keys(ls.get(k+'-pend')||{}).length){ms('아직 저장 중인 기록이 있어요\n인터넷에 연결하고 잠시 뒤에 다시 눌러 주세요');b.disabled=false;return}
     if(kind==='del')r=await sb.rpc('delete_my_account');if(!r?.error){await sb.auth.signOut({scope:'local'});ls.del(k+'-cache');ls.del(k+'-pend');ls.del('plan27-next');return done()}}
    if(r?.error)ms(err(r.error))}catch(x){ms(err(x))}b.disabled=false};
  if(!d.open)d.showModal()}

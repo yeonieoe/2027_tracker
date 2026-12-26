@@ -28,6 +28,7 @@ textarea,input[type=text],input[type=date],input[type=search]{width:100%;border:
 textarea:focus-visible,input:focus-visible{outline:0}
 ::placeholder{color:#76767b;opacity:1}
 .btn{min-height:44px;padding:0 18px;border:1px solid #b9b9c0;border-radius:22px;font-weight:600;font-size:15px;background:#fff}
+p,#st{white-space:pre-line}
 .dark{background:var(--c);color:var(--on);border-color:var(--c)}
 .brand{font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px;margin-right:12px;letter-spacing:-.01em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -239,7 +240,7 @@ async function flush(){if(busy||!col||mode!=='db')return;busy=true;clearTimeout(
 function goLocal(){mode='local';D=merge(LS.get(K+'-all')||{},D);if(!U[location.hash.slice(1)])view=start();keep();status('기기에 저장됨');draw();opening();loadP().then(o=>{D={...o,...D};nextP()}).catch(()=>{})}
 async function boot(){
  if(!window.claude?.use){goLocal();return}
- const slow=setTimeout(()=>{const l=$('#load');if(l)l.textContent='아직 기록을 불러오지 못했어요. 인터넷 연결을 확인해 주세요. 연결되면 자동으로 보여요.'},10000);
+ const slow=setTimeout(()=>{const l=$('#load');if(l)l.textContent='아직 기록을 불러오지 못했어요\n인터넷 연결을 확인해 주세요\n연결되면 자동으로 보여요'},10000);
  const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
  const uid=user&&await user.id(),can=user&&await user.can('data.write');
  if(!db||!uid||can===false){clearTimeout(slow);goLocal();return}
@@ -253,7 +254,7 @@ async function boot(){
   if(ME()&&!op.hidden&&op.querySelector('form'))cheer(ME());else if(fresh||ME())if(op.hidden)opening();
   if(fresh&&Object.keys(pend).length)flush();
   if(fresh&&!moved){moved=true;nextP();if(window.openAccount&&!mine().length)loadP().then(async o=>{const e=Object.entries(o);if(!e.length)return;for(const[k,v]of e)put(k,v);await box0('readwrite',s=>s.clear())}).catch(()=>{})}
- },e=>{clearTimeout(slow);if(mode==='load'&&e?.code==='invalid_argument')goLocal();else status('연결이 끊겼어요. 새로고침해 주세요')});
+ },e=>{clearTimeout(slow);if(mode==='load'&&e?.code==='invalid_argument')goLocal();else status('연결이 끊겼어요\n새로고침해 주세요')});
 }
 // 값
 const V=(id,k)=>D[id]?.[k]??'',dk=s=>'d_'+s,wk=s=>'w_'+mon(s),mk=s=>'m_'+s.slice(0,7),Y=()=>String(Math.max(2027,+cur.slice(0,4)));
@@ -302,12 +303,12 @@ month(){const ym=cur.slice(0,7),id=mk(cur),a=mon(ym+'-01'),n=Math.ceil((wd(ym+'-
 year(){const y=Y(),id='y_'+y,L=LAB(),big=[0,1,2,3,5,6,7,8].map(b=>[b,V('md_'+y,'t'+b)]).filter(x=>x[1]);return top('',y,'해')+
  `${big.length?`<section><div class="hd"><h2>만다라트 큰 목표</h2><button data-a="vw" data-n="mandal">만다라트 ›</button></div><div class="chips">${big.map(([b,t])=>`<span style="${skin(zcol(b))}">${esc(t)}</span>`).join('')}</div></section>`:''}<section><h2>올해 최종 목표</h2><div class="two">${[0,1,2].map(i=>`<div class="box gl"><input type="text" data-f="${id}|l${i}" aria-label="목표 이름" placeholder="분야 적기" value="${esc(V(id,'l'+i))}">${ta(id,'g'+i,'목표 적기')}</div>`).join('')}</div></section>
  <section>${box(id,'pledge','올해의 다짐','다짐 적기')}</section>
- <section><h2>12개월 계획</h2><p class="hint">분야 이름은 한 번 적으면 열두 달에 같이 들어가요.</p><div class="yr">${COL.map((_,m)=>{const k='m_'+y+'-'+pad(m+1);return`<div><h3><button data-a="mon" data-d="${y}-${pad(m+1)}-01">${m+1}월</button></h3>${L.map((l,r)=>`<input type="text" class="lb" maxlength="20" data-f="set|r${r}" aria-label="${m+1}월 분야 ${r+1} 이름" placeholder="분야 적기" value="${esc(l)}">${list(k,'road'+r,'계획 적기')}`).join('')}</div>`}).join('')}</div></section>`+nx('vw','월간 계획 세우기','mo')},
+ <section><h2>12개월 계획</h2><p class="hint">분야 이름은 한 번 적으면 열두 달에 같이 들어가요</p><div class="yr">${COL.map((_,m)=>{const k='m_'+y+'-'+pad(m+1);return`<div><h3><button data-a="mon" data-d="${y}-${pad(m+1)}-01">${m+1}월</button></h3>${L.map((l,r)=>`<input type="text" class="lb" maxlength="20" data-f="set|r${r}" aria-label="${m+1}월 분야 ${r+1} 이름" placeholder="분야 적기" value="${esc(l)}">${list(k,'road'+r,'계획 적기')}`).join('')}</div>`}).join('')}</div></section>`+nx('vw','월간 계획 세우기','mo')},
 mandal(){const y=Y(),id='md_'+y,cell=(b,i)=>{const th=i===4||b===4,k=b===4?(i===4?'mid':'t'+i):i===4?'t'+b:'c'+b+'_'+i;return`<label class="${k==='mid'?'mid':th?'th':''}" style="${skin(zcol(b===4?i:b))}"><textarea rows="1" data-f="${id}|${k}" aria-label="${th?'큰 목표':'실천할 것'}" placeholder="${k==='mid'?y:th?'목표':'+'}">${esc(V(id,k))}</textarea></label>`},N=[0,1,2,3,4,5,6,7,8];
  const h=top('','만다라트',''),go2=nx('vw','연간 목표 세우기','y');
  if(innerWidth>=900)return h+`<div class="md">${N.map(b=>`<div>${N.map(i=>cell(b,i)).join('')}</div>`).join('')}</div>`+go2;
  if(zoom>=0)return h+`<section><button class="btn" data-a="zoom" data-n="-1">← 전체 보기</button></section><div class="zoom">${N.map(i=>cell(zoom,i)).join('')}</div>`;
- return h+`<p class="note">큰 목표를 누르면 실천할 것 8개가 열려요.</p><div class="zoom">${N.map(b=>b===4?`<strong>${esc(V(id,'mid')||y)}</strong>`:`<button data-a="zoom" data-n="${b}" style="${skin(zcol(b))}">${esc(V(id,'t'+b)||'목표 적기')}</button>`).join('')}</div>`+go2},
+ return h+`<p class="note">큰 목표를 누르면 실천할 것 8개가 열려요</p><div class="zoom">${N.map(b=>b===4?`<strong>${esc(V(id,'mid')||y)}</strong>`:`<button data-a="zoom" data-n="${b}" style="${skin(zcol(b))}">${esc(V(id,'t'+b)||'목표 적기')}</button>`).join('')}</div>`+go2},
 stats(){const T=today,tot=[0,0,0];let all=0;for(const k in D)if(k.startsWith('d_')){tot[0]+=!!D[k].ok;tot[2]+=!!(D[k].diary||D[k].learn||D[k].thanks||D[k].fix);for(const[,v]of items(k,'todos'))tot[1]+=!!v.d}
  const f=first(),ck=(a,n)=>{let ok=0,m=0;for(let i=0;i<n;i++){const d=add(a,i);if(d<=T&&d>=f){m++;ok+=good(d)}}return[ok,m]},gs=(id,ks)=>{let o=0,m=0;for(const k of ks)for(const[,v]of items(id,k)){m++;o+=!!v.d}return[o,m]},sum=a=>a.reduce((x,y)=>[x[0]+y[0],x[1]+y[1]],[0,0]);
  const mdays=ym=>[ym+'-01',last(ym)],ks=['goals',...RD],dif=(a,b,w)=>a[1]&&b[1]?`<span class="df">${w}보다 ${pc(a)===pc(b)?'그대로예요':Math.abs(pc(a)-pc(b))+'%p '+(pc(a)>pc(b)?'올랐어요':'내려갔어요')}</span>`:'';
@@ -330,7 +331,7 @@ stats(){const T=today,tot=[0,0,0];let all=0;for(const k in D)if(k.startsWith('d_
  return tabs+b+`<h2>지금까지 쌓인 기록</h2>`+kp+`<section class="logs"><h2>지난 회고와 일기</h2><input type="search" class="find" id="find" placeholder="적어둔 말로 찾기" aria-label="회고와 일기 찾기" value="${esc(find)}"><div id="logs">${logs()}</div></section>`}
 };
 function logs(){const F=[['learn','배운 것'],['thanks','감사한 것'],['fix','보완할 것'],['diary','일기']],q=find.trim();const a=Object.keys(D).filter(k=>k.startsWith('d_')&&F.some(([f])=>D[k][f]&&String(D[k][f]).includes(q))).sort().reverse();
- return a.slice(0,q?60:lim).map(k=>`<article><button data-a="day" data-d="${k.slice(2)}">${k.slice(2,6)}. ${md(k.slice(2))} ${WD[wd(k.slice(2))]}</button>${F.map(([f,l])=>D[k][f]?`<p><b>${l}</b>${esc(D[k][f])}</p>`:'').join('')}</article>`).join('')+(!q&&a.length>lim?`<button class="btn" data-a="lim">더 보기 (${a.length-lim}개 더)</button>`:'')||`<p>${q?'찾는 말이 들어간 기록이 없어요.':'아직 적은 회고가 없어요. 오늘 화면에서 쓰면 여기에 모여요.'}</p>`}
+ return a.slice(0,q?60:lim).map(k=>`<article><button data-a="day" data-d="${k.slice(2)}">${k.slice(2,6)}. ${md(k.slice(2))} ${WD[wd(k.slice(2))]}</button>${F.map(([f,l])=>D[k][f]?`<p><b>${l}</b>${esc(D[k][f])}</p>`:'').join('')}</article>`).join('')+(!q&&a.length>lim?`<button class="btn" data-a="lim">더 보기 (${a.length-lim}개 더)</button>`:'')||`<p>${q?'찾는 말이 들어간 기록이 없어요':'아직 적은 회고가 없어요\n오늘 화면에서 쓰면 여기에 모여요'}</p>`}
 // 오프닝 사진
 const mine=()=>Object.keys(D).filter(k=>isP(k)&&PIC.test(D[k]?.u||'')).sort((a,b)=>(D[a].o||0)-(D[b].o||0)),on=k=>!!D.set?.pics?.[k],picked=()=>mine().filter(on);
 function nextP(){const a=picked(),last=LS.get('plan27-last'),b=a.length>1?a.filter(k=>k!==last):a,k=b[Math.floor(Math.random()*b.length)];if(k)LS.set('plan27-next',{id:k,u:D[k].u});else try{localStorage.removeItem('plan27-next')}catch{}}
@@ -338,12 +339,12 @@ async function shrink(f){const im=new Image(),u=URL.createObjectURL(f);try{im.sr
  for(let i=0;i<9;i++){const k=Math.min(1,w/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);o=c.toDataURL('image/jpeg',q);if(o.length<150000)break;w*=.85;q=Math.max(.7,q-.03)}
  return PIC.test(o)&&o.length<200000?o:''}finally{URL.revokeObjectURL(u)}}
 function photos(first){const a=mine(),n=picked().length;
- dlg.innerHTML=`<h2>오프닝 사진</h2><p>앱을 열 때 뜰 사진을 골라주세요. 여러 장을 고르면 열 때마다 바뀌어요.</p><div class="ph"><label class="ad"><input type="file" id="pf" accept="image/*" multiple aria-label="사진 넣기"><b>＋</b>사진 넣기</label>${a.map((k,i)=>`<div><button data-p="${k}" aria-pressed="${on(k)}" aria-label="사진 ${i+1} 고르기"><img src="${D[k].u}" alt=""><i>${TICK}</i></button><button class="rm" data-x="${k}" aria-label="사진 ${i+1} 지우기">×</button></div>`).join('')}</div><p id="pm" role="status">${a.length?`${a.length}장 중 ${n}장 골랐어요`:'사진은 나만 볼 수 있어요.'}</p><div class="acts"><button class="btn dark" id="cl">${first?(n?'시작하기':'사진 없이 시작하기'):'닫기'}</button>${!first&&n&&ME()?'<button class="btn" id="pv">미리 보기</button>':''}</div>`;
+ dlg.innerHTML=`<h2>오프닝 사진</h2><p>앱을 열 때 뜰 사진을 골라주세요\n여러 장을 고르면 열 때마다 바뀌어요</p><div class="ph"><label class="ad"><input type="file" id="pf" accept="image/*" multiple aria-label="사진 넣기"><b>＋</b>사진 넣기</label>${a.map((k,i)=>`<div><button data-p="${k}" aria-pressed="${on(k)}" aria-label="사진 ${i+1} 고르기"><img src="${D[k].u}" alt=""><i>${TICK}</i></button><button class="rm" data-x="${k}" aria-label="사진 ${i+1} 지우기">×</button></div>`).join('')}</div><p id="pm" role="status">${a.length?`${a.length}장 중 ${n}장 골랐어요`:'사진은 나만 볼 수 있어요'}</p><div class="acts"><button class="btn dark" id="cl">${first?(n?'시작하기':'사진 없이 시작하기'):'닫기'}</button>${!first&&n&&ME()?'<button class="btn" id="pv">미리 보기</button>':''}</div>`;
  const save=o=>{put('set',{pics:o});nextP()};
  dlg.querySelectorAll('[data-p]').forEach(e=>e.onclick=()=>{save({[e.dataset.p]:!on(e.dataset.p)});photos(first)});
  dlg.querySelectorAll('[data-x]').forEach(e=>e.onclick=()=>{const k=e.dataset.x,v=D[k],w=on(k);put(k,{u:null});save({[k]:false});photos(first);toast('사진을 지웠어요',()=>{put(k,v);save({[k]:w});if(dlg.open)photos(first)})});
  $('#pf').onchange=async e=>{const fs=[...e.target.files],room=30-mine().length;let bad=0,add={};$('#pm').textContent='사진을 넣고 있어요…';for(const f of fs.slice(0,room)){try{const u=await shrink(f);if(!u)throw 0;const k='img_'+uidn();put(k,{u,o:Date.now()});add[k]=true}catch{bad++}}
-  if(Object.keys(add).length)save(add);if(dlg.open)photos(first);const m=$('#pm');if(m&&(bad||fs.length>room))m.textContent=fs.length>room?'사진은 30장까지 넣을 수 있어요.':bad+'장은 넣지 못했어요. 다른 사진으로 해 주세요.'};
+  if(Object.keys(add).length)save(add);if(dlg.open)photos(first);const m=$('#pm');if(m&&(bad||fs.length>room))m.textContent=fs.length>room?'사진은 30장까지 넣을 수 있어요':bad+'장은 넣지 못했어요\n다른 사진으로 해 주세요'};
  $('#cl').onclick=()=>dlg.close();if($('#pv'))$('#pv').onclick=()=>{dlg.close();cheer(ME())};
  dlg.onclose=first?()=>{dlg.onclose=null;cheer(ME())}:null;if(!dlg.open)dlg.showModal()}
 // 오프닝
@@ -355,7 +356,7 @@ function cheer(n){SS('plan27-open','1');const c=LS.get('plan27-next'),u=c&&on(c.
  op.onclick=bye;opT=setTimeout(bye,u?3800:2600)}
 function opening(){if(SS('plan27-open'))return;if(ME()){cheer(ME());return}
  op.onclick=null;op.classList.remove('bye');op.hidden=false;
- op.innerHTML=`<div><form><h2>뭐라고 불러드릴까요?</h2><p>적어주신 그대로 불러드릴게요.</p><input type="text" id="who" maxlength="12" placeholder="불리고 싶은 이름" aria-label="불리고 싶은 이름" autocomplete="nickname" required><button class="btn">시작하기</button></form>${window.openAccount&&mode==='local'?'<button class="sub" id="had">이미 가입했어요</button>':''}<button class="sub" id="skip">이름 없이 시작하기</button></div>`;
+ op.innerHTML=`<div><form><h2>뭐라고 불러드릴까요?</h2><p>적어주신 그대로 불러드릴게요</p><input type="text" id="who" maxlength="12" placeholder="불리고 싶은 이름" aria-label="불리고 싶은 이름" autocomplete="nickname" required><button class="btn">시작하기</button></form>${window.openAccount&&mode==='local'?'<button class="sub" id="had">이미 가입했어요</button>':''}<button class="sub" id="skip">이름 없이 시작하기</button></div>`;
  op.querySelector('form').onsubmit=e=>{e.preventDefault();const n=$('#who').value.trim();if(!n)return;put('set',{me:n});$('#who').blur();draw();photos(true)};
  $('#skip').onclick=()=>{SS('plan27-open','1');bye()};if($('#had'))$('#had').onclick=()=>openAccount()}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!op.hidden&&!op.querySelector('form'))bye()});
@@ -367,7 +368,7 @@ function draw(up){if(mode==='load')return;dirty=false;const y=scrollY,k=document
  
  $('.brand').textContent=document.title=NAME();{const t=$('meta[name=apple-mobile-web-app-title]');if(t)t.content=NAME()}
  $('#nav').innerHTML=VIEWS.map(([v,l])=>`<a href="#${v}" ${v===view?'aria-current="page"':''}>${ico(v)}${l}</a>`).join('');
- $('#main').innerHTML=(mode==='local'&&!window.openAccount?'<p class="note">지금은 이 기기의 이 브라우저에만 저장돼요. 오른쪽 위 설정에서 백업할 수 있어요.</p>':'')+U[view]();
+ $('#main').innerHTML=(mode==='local'&&!window.openAccount?'<p class="note">지금은 이 기기의 이 브라우저에만 저장돼요\n오른쪽 위 설정에서 백업할 수 있어요</p>':'')+U[view]();
  sizeAll();scrollTo(0,up?0:y);if(k)document.querySelector(`[data-k="${CSS.escape(k)}"]`)?.focus({preventScroll:true});
  try{sessionStorage.setItem('plan27v',JSON.stringify([cur,today,zoom]))}catch{}}
 const typing=()=>/TEXTAREA|INPUT/.test(document.activeElement?.tagName||'');
@@ -387,17 +388,17 @@ function more(r){const[id,k]=r.dataset.l.split('|'),i=r.dataset.i,v=D[id]?.[k]?.
  if(day)$('#mvok').onclick=()=>{const d=$('#mvd').value;if(d&&d!==id.slice(2)){put(dk(d),{todos:{[i]:v}});put(id,{[k]:{[i]:null}});dlg.close();draw();toast(md(d)+'로 옮겼어요',()=>{put(dk(d),{todos:{[i]:null}});back()})}}}
 const PAL=[['#0071e3','애플 블루'],['#063147','짙은 남색'],['#298da6','청록'],['#4c606e','회청'],['#c3e7fa','하늘'],...COL.map((c,i)=>[c[0].toLowerCase(),['네이비','연블루','라일락','연핑크','연그린','딥그린','민트','블루','코랄','베이지','브라운','크림'][i]])];
 function colors(){const v=theme()||'#0071e3';
- dlg.innerHTML=`<h2>테마 색</h2><p>고른 색이 앱 전체에 적용돼요.</p><div class="pk">${PAL.map(([h,l])=>`<button data-h="${h}" style="background:${h}" title="${l}" aria-label="${l}" aria-pressed="${h===v}"></button>`).join('')}</div><label for="cc">원하는 색 직접 고르기</label><input type="color" id="cc" value="${v}"><div class="acts"><button class="btn" data-h="">기본색으로</button><button class="btn dark" id="cl">닫기</button></div>`;
+ dlg.innerHTML=`<h2>테마 색</h2><p>고른 색이 앱 전체에 적용돼요</p><div class="pk">${PAL.map(([h,l])=>`<button data-h="${h}" style="background:${h}" title="${l}" aria-label="${l}" aria-pressed="${h===v}"></button>`).join('')}</div><label for="cc">원하는 색 직접 고르기</label><input type="color" id="cc" value="${v}"><div class="acts"><button class="btn" data-h="">기본색으로</button><button class="btn dark" id="cl">닫기</button></div>`;
  const set=h=>{put('set',{col:h});draw();colors()};
  dlg.querySelectorAll('[data-h]').forEach(e=>e.onclick=()=>set(e.dataset.h));$('#cc').onchange=e=>set(e.target.value);$('#cl').onclick=()=>dlg.close();if(!dlg.open)dlg.showModal()}
 $('#pal').onclick=()=>{if(mode!=='load')colors()};
 $('#gear').onclick=async()=>{if(mode==='load')return;
- dlg.innerHTML=`<h2>설정</h2><label>오프닝 사진</label><button class="btn" id="op2">사진 넣고 고르기</button><label for="me">불리고 싶은 이름</label><input type="text" id="me" maxlength="12" data-f="set|me" value="${esc(ME())}"><label for="mt">오프닝 멘트</label><textarea id="mt" rows="3" maxlength="80" data-f="set|ment" placeholder="할 수 있다">${esc(MENT())}</textarea><button class="btn" id="mp" style="margin-top:8px">오프닝 미리 보기</button><label for="nm">앱 이름</label><input type="text" id="nm" maxlength="24" data-f="set|name" value="${esc(NAME())}"><label for="ask">하루 체크 문장</label><input type="text" id="ask" data-f="set|ask" value="${esc(ASK())}">${window.openAccount?`<h2 style="margin-top:28px">여러 기기에서 쓰기</h2><p>${mode==='db'?'로그인되어 있어서 다른 기기에서도 이어 쓸 수 있어요.':'지금은 이 기기에만 저장돼요. 가입하면 폰과 노트북에서 이어 쓸 수 있어요.'}</p><button class="btn" id="ga">${mode==='db'?'내 계정':'로그인 또는 가입'}</button>`:''}<h2 style="margin-top:28px">백업</h2><div class="acts"><button class="btn" id="bf" hidden>파일로 저장</button><button class="btn" id="bc">글자로 복사</button></div><label for="bt">백업 불러오기: 복사한 글자를 붙여넣거나 파일 고르기</label><textarea id="bt" rows="2"></textarea><input type="file" id="bi" accept=".json" aria-label="백업 파일" style="margin-top:8px;width:100%"><p id="bm" role="status"></p><div class="acts"><button class="btn" id="bl">불러오기</button><button class="btn dark" id="cl">닫기</button></div>`;dlg.showModal();
+ dlg.innerHTML=`<h2>설정</h2><label>오프닝 사진</label><button class="btn" id="op2">사진 넣고 고르기</button><label for="me">불리고 싶은 이름</label><input type="text" id="me" maxlength="12" data-f="set|me" value="${esc(ME())}"><label for="mt">오프닝 멘트</label><textarea id="mt" rows="3" maxlength="80" data-f="set|ment" placeholder="할 수 있다">${esc(MENT())}</textarea><button class="btn" id="mp" style="margin-top:8px">오프닝 미리 보기</button><label for="nm">앱 이름</label><input type="text" id="nm" maxlength="24" data-f="set|name" value="${esc(NAME())}"><label for="ask">하루 체크 문장</label><input type="text" id="ask" data-f="set|ask" value="${esc(ASK())}">${window.openAccount?`<h2 style="margin-top:28px">여러 기기에서 쓰기</h2><p>${mode==='db'?'로그인되어 있어서 다른 기기에서도 이어 쓸 수 있어요':'지금은 이 기기에만 저장돼요\n가입하면 폰과 노트북에서 이어 쓸 수 있어요'}</p><button class="btn" id="ga">${mode==='db'?'내 계정':'로그인 또는 가입'}</button>`:''}<h2 style="margin-top:28px">백업</h2><div class="acts"><button class="btn" id="bf" hidden>파일로 저장</button><button class="btn" id="bc">글자로 복사</button></div><label for="bt">백업 불러오기: 복사한 글자를 붙여넣거나 파일 고르기</label><textarea id="bt" rows="2"></textarea><input type="file" id="bi" accept=".json" aria-label="백업 파일" style="margin-top:8px;width:100%"><p id="bm" role="status"></p><div class="acts"><button class="btn" id="bl">불러오기</button><button class="btn dark" id="cl">닫기</button></div>`;dlg.showModal();
  const msg=t=>$('#bm').textContent=t;$('#cl').onclick=()=>dlg.close();$('#op2').onclick=()=>photos();$('#mp').onclick=()=>{dlg.close();cheer(ME()||'나')};if($('#ga'))$('#ga').onclick=()=>{dlg.close();openAccount()};
- $('#bc').onclick=()=>navigator.clipboard.writeText(JSON.stringify(noP(D))).then(()=>msg('사진 빼고 복사했어요. 메모장 같은 곳에 붙여넣어 두세요.'),()=>msg('복사하지 못했어요. 다시 눌러 주세요.'));
+ $('#bc').onclick=()=>navigator.clipboard.writeText(JSON.stringify(noP(D))).then(()=>msg('사진 빼고 복사했어요\n메모장 같은 곳에 붙여넣어 두세요'),()=>msg('복사하지 못했어요\n다시 눌러 주세요'));
  $('#bi').onchange=async e=>{const f=e.target.files[0];if(f)$('#bt').value=await f.text()};
- $('#bl').onclick=()=>{let o;try{o=JSON.parse($('#bt').value)}catch{}if(!isO(o)||!Object.keys(o).every(k=>/^(set|(d|w|m|y|md)_[\d-]+|img_[a-z0-9]+)$/.test(k)&&isO(o[k])&&(!isP(k)||!o[k].u||PIC.test(o[k].u)))){msg('이 플래너의 백업이 아닌 것 같아요.');return}for(const k in o)put(k,o[k]);msg('불러왔어요. 같은 칸은 백업 내용으로 바뀌었어요.')};
- const dl=window.claude?.use&&await claude.use('downloads');const b=$('#bf');if(dl&&b){b.hidden=false;b.onclick=()=>dl.save({filename:'planner-backup-'+today+'.json',data:JSON.stringify(D)}).then(()=>msg('저장했어요.'),()=>msg('저장하지 않았어요.'))}};
+ $('#bl').onclick=()=>{let o;try{o=JSON.parse($('#bt').value)}catch{}if(!isO(o)||!Object.keys(o).every(k=>/^(set|(d|w|m|y|md)_[\d-]+|img_[a-z0-9]+)$/.test(k)&&isO(o[k])&&(!isP(k)||!o[k].u||PIC.test(o[k].u)))){msg('이 플래너의 백업이 아닌 것 같아요');return}for(const k in o)put(k,o[k]);msg('불러왔어요\n같은 칸은 백업 내용으로 바뀌었어요')};
+ const dl=window.claude?.use&&await claude.use('downloads');const b=$('#bf');if(dl&&b){b.hidden=false;b.onclick=()=>dl.save({filename:'planner-backup-'+today+'.json',data:JSON.stringify(D)}).then(()=>msg('저장했어요'),()=>msg('저장하지 않았어요'))}};
 dlg.addEventListener('close',()=>draw());
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,d=b.dataset.d,n=+b.dataset.n;
  if(a==='go'){cur=d;draw()}
