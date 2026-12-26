@@ -185,7 +185,7 @@ dialog .ph .ad{margin:0;border:1.5px dashed #76767b;display:grid;place-content:c
 #op h2{font-size:clamp(44px,12vw,80px);line-height:1.42;margin:0;font-weight:700;letter-spacing:-.035em}
 #op h2 span{display:block;animation:pop .6s cubic-bezier(.2,1.5,.4,1) both}#op h2 span:first-child{color:#0071e3}
 #op .wp img{display:block;margin:0 auto 24px;max-width:min(100%,440px);max-height:42vh;max-height:42dvh;border-radius:28px;object-fit:contain;animation:pop .6s cubic-bezier(.2,1.5,.4,1) both}#op .wp h2{font-size:clamp(32px,8.6vw,48px)}
-#op form h2{font-size:clamp(34px,9vw,52px);line-height:1.25}#op form p{font-size:17px;letter-spacing:0;font-weight:400;color:#5c5c61;animation:none;margin:14px 0 28px}
+#op form h2{font-size:clamp(34px,9vw,52px);line-height:1.25;margin-bottom:28px}#op form p{font-size:17px;letter-spacing:0;font-weight:400;color:#5c5c61;animation:none;margin:14px 0 28px}
 #op input{background:#f5f5f7;color:#1d1d1f;border-radius:16px;padding:14px 18px;font-size:20px;font-weight:600;text-align:center;min-height:56px}#op input:focus-visible{outline:2px solid #0071e3}
 #op .btn{min-width:180px;min-height:52px;margin-top:18px;background:#0071e3;color:#fff;border:0;font-size:18px;font-weight:600;border-radius:26px;padding:0 32px}
 #op .sub{min-height:44px;padding:0 12px;margin-top:12px;color:#0066cc;font-size:15px}
@@ -365,7 +365,7 @@ function cheer(n){SS('plan27-open','1');const c=LS.get('plan27-next'),u=c&&on(c.
  op.onclick=bye;opT=setTimeout(bye,u?3800:2600)}
 function opening(){if(SS('plan27-open'))return;if(ME()){cheer(ME());return}
  op.onclick=null;op.classList.remove('bye');op.hidden=false;
- op.innerHTML=`<div><form><h2>뭐라고 불러드릴까요?</h2><p>적어주신 그대로 불러드릴게요</p><input type="text" id="who" maxlength="12" placeholder="불리고 싶은 이름" aria-label="불리고 싶은 이름" autocomplete="nickname" required><button class="btn">시작하기</button></form>${window.openAccount&&mode==='local'?'<button class="sub" id="had">이미 가입했어요</button>':''}<button class="sub" id="skip">이름 없이 시작하기</button></div>`;
+ op.innerHTML=`<div><form><h2>뭐라고 불러드릴까요?</h2><input type="text" id="who" maxlength="12" placeholder="불리고 싶은 이름" aria-label="불리고 싶은 이름" autocomplete="nickname" required><button class="btn">시작하기</button></form>${window.openAccount&&mode==='local'?'<button class="sub" id="had">이미 가입했어요</button>':''}<button class="sub" id="skip">이름 없이 시작하기</button></div>`;
  op.querySelector('form').onsubmit=e=>{e.preventDefault();const n=$('#who').value.trim();if(!n)return;put('set',{me:n});$('#who').blur();draw();photos(true)};
  $('#skip').onclick=()=>{SS('plan27-open','1');bye()};if($('#had'))$('#had').onclick=()=>openAccount()}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!op.hidden&&!op.querySelector('form'))bye()});
